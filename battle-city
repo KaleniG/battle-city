@@ -25,8 +25,8 @@ Usage: battle-city [command]
   menu               add the game to your app menu (not needed on NixOS)
   status             show what is installed where
 
-Without FILE, the game is looked for next to this script, in the current folder and
-in your Downloads.
+Without FILE, the game is looked for in the folder Game, next to this script, in the
+current folder and in your Downloads.
 USAGE
 }
 
@@ -48,7 +48,7 @@ find_game() { # [PATH GIVEN BY THE USER]
     printf '%s\n' "$1"
     return
   fi
-  for dir in "$here" "$PWD" "$HOME/Downloads"; do
+  for dir in "$here/Game" "$here" "$PWD/Game" "$PWD" "$HOME/Downloads"; do
     for name in "$zip_name" vsbattlecity.zip "VS. Battle City (1985)(Namco).nes"; do
       if [ -f "$dir/$name" ]; then printf '%s\n' "$dir/$name"; return; fi
     done

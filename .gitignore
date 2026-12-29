@@ -3,3 +3,4 @@ result-*
 dist/
 *.nes
 *.zip
+Game/

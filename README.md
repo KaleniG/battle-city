@@ -21,8 +21,8 @@ NixOS and Home Manager.
 
 ## What you need
 
-The game itself. It is not in the git repository; the zip version of this folder has it
-next to this README. Any of these three works; each one is inside the one above it:
+The game itself. It is not in the git repository; the zip version of this project has the
+`.nes` file in the folder `Game`. Any of these three works; each one is inside the one above it:
 
 | File | SHA-256 |
 | --- | --- |
@@ -100,7 +100,7 @@ sudo apt install retroarch unzip curl
 Then, in the folder with this README:
 
 ```sh
-./battle-city install Battle-City_Arcade_EN.zip
+./battle-city install    # with the game's file behind it, if it is not in Game or Downloads
 ./battle-city menu    # adds it to your app menu
 ./battle-city         # starts it
 ```
@@ -205,5 +205,5 @@ Debian 13.
   Bandai Namco). This project has nothing to do with Bandai Namco or Nintendo. Please don't
   upload the game here or ask for it in the issues.
 
-`./make-zip Battle-City_Arcade_EN.zip` packs this folder together with the game into a zip in
+`./make-zip Battle-City_Arcade_EN.zip` packs this project together with the game into a zip in
 `dist/`, for your own computers (needs `zip`).

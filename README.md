@@ -1,6 +1,6 @@
-<img src="icon.png" width="96" align="right" alt="">
+<p align="center"><img src="icon.png" width="128" alt=""></p>
 
-# Battle City
+<h1 align="center">Battle City</h1>
 
 *Battle City* is Namco's tank game from 1985: protect the eagle at the bottom of the screen,
 and destroy twenty enemy tanks per stage before they get to it. This is about the arcade

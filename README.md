@@ -79,6 +79,16 @@ After that, *Battle City* is in your app menu.
 From the zip, without GitHub: `url = "path:/where/you/unpacked/battle-city";`, or
 `nix run path:. -- install` and then `nix run path:.` in the unpacked folder.
 
+Options, with their defaults:
+
+```nix
+programs.battle-city = {
+  gameFolder = null;  # where the game and its settings go; e.g. "$HOME/Games/BattleCity"
+                      # null: ~/.local/share/battle-city
+  package = …;        # the launcher itself
+};
+```
+
 There is also `overlays.default`, which adds `pkgs.battle-city`.
 
 ## Debian, Ubuntu, Mint
@@ -153,6 +163,9 @@ battle-city install [FILE]   use this game file, a .zip or a .nes
 battle-city menu             add the game to the app menu (not needed on NixOS)
 battle-city status           show what is installed where
 ```
+
+To keep the game somewhere else, set `BATTLECITY_DIR` to that folder, or `gameFolder` on
+[NixOS](#nixos).
 
 To remove everything, delete `~/.local/share/battle-city` and, if you used `menu`, also
 `~/.local/share/applications/battle-city.desktop` and

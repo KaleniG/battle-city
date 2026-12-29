@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Packs this folder together with the game into dist/battle-city.zip, for playing on
+# another computer of yours: ./make-zip Battle-City_Arcade_EN.zip
+set -euo pipefail
+
+name="Battle-City_Arcade_EN.zip"
+sha256="4358bd201ca40b5943c09d1189426cfdd270cc4481e116f19993b0e797aa1f48"
+
+[ "$#" -eq 1 ] || { echo "Usage: ./make-zip $name" >&2; exit 2; }
+# Only that one file; nothing else ends up in there by accident.
+if [ "$(sha256sum "$1" | cut -d' ' -f1)" != "$sha256" ]; then
+  echo "make-zip: $1 is not the file this was made for" >&2
+  exit 1
+fi
+
+here="$(cd "$(dirname "$0")" && pwd)"
+folder="$here/dist/battle-city"
+mkdir -p "$folder/nix"
+cp "$1" "$folder/$name"
+chmod 644 "$folder/$name"
+
+cd "$here"
+cp README.md LICENSE battle-city icon.png package.nix flake.nix flake.lock make-zip "$folder/"
+cp nix/module.nix "$folder/nix/"
+# FS: leave out what an older zip still had
+(cd dist && zip -qr9 -FS battle-city.zip battle-city)
+echo "dist/battle-city.zip"
